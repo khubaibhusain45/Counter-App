@@ -1,16 +1,46 @@
-# my_project
+# Counter App (Flutter)
+ A simple Flutter Counter Application demonstrating the use of StatefulWidget, setState(), and basic UI components such as Scaffold, AppBar, ElevatedButton, and layout widgets.
 
-A new Flutter project.
+## 📱 Features
 
-## Getting Started
+- Increment counter value
+- Decrement counter value
+- Reset counter to zero
+- Clean and simple UI
+- Uses Flutter Material Design
+- Demonstrates state management using setState
 
-This project is a starting point for a Flutter application.
+## 🛠️ Technologies Used
 
-A few resources to get you started if this is your first Flutter project:
+- Flutter
+- Dart
+- Material UI
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🚀 Getting Started
+- Ensure you have the following installed:
+  - Flutter SDK
+  - Dart SDK
+  - Android Studio / VS Code
+  - Emulator or physical device
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## ▶️ Run the App
+```
+flutter pub get
+flutter run
+```
+
+## 🧠 App Logic Overview
+
+- The counter value is stored in an integer variable x
+- setState() is used to update the UI whenever the value changes
+- Three buttons perform:
+  - Increment 
+  - Decrement 
+  - Reset
+
+ ## 📌 Learning Outcome
+
+- Understanding StatefulWidget
+- Using setState() effectively
+- Building responsive layouts with Row and Column
+- Styling widgets in Flutter
