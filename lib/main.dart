@@ -9,9 +9,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Counter(),
+      title: 'Counter App',
+      theme: ThemeData(
+        primaryColor: Colors.indigo,
+        scaffoldBackgroundColor: Colors.grey.shade100,
+      ),
+      home: const Counter(),
     );
   }
 }
@@ -32,119 +37,132 @@ class _CounterState extends State<Counter> {
       appBar: AppBar(
         title: const Text(
           "Counter App",
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 28,
+          ),
         ),
         centerTitle: true,
-        backgroundColor: Colors.grey,
-        foregroundColor: Colors.black,
+        backgroundColor: Colors.indigo,
+        foregroundColor: Colors.white,
+        elevation: 4,
       ),
       body: Center(
         child: Container(
-          height: 200,
-          width: 300,
+          height: 220,
+          width: 320,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(40),
-            color: Colors.blueGrey,
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(32),
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 12,
+                offset: Offset(0, 8),
+              ),
+            ],
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              // Counter Display
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text("Number => ", style: const TextStyle(fontSize: 32)),
-                  SizedBox(width: 4),
-                  Text(x.toString(), style: const TextStyle(fontSize: 32)),
+                  Text(
+                    "Number:",
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.grey.shade700,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(
+                    x.toString(),
+                    style: const TextStyle(
+                      fontSize: 34,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.indigo,
+                    ),
+                  ),
                 ],
               ),
-              const SizedBox(height: 16),
-              Center(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    Column(
-                      children: [
-                        ElevatedButton(
-                          onPressed: () {
-                            setState(() {
-                              x++;
-                            });
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.green,
-                            foregroundColor: Colors.white,
-                          ),
-                          child: const Icon(Icons.add),
-                        ),
-                        SizedBox(height: 6),
-                        Text(
-                          "Add",
-                          style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Column(
-                      children: [
-                        ElevatedButton(
-                          onPressed: () {
-                            setState(() {
-                              x--;
-                            });
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.yellow,
-                            foregroundColor: Colors.white,
-                          ),
-                          child: const Icon(Icons.remove),
-                        ),
-                        SizedBox(height: 6),
-                        Text(
-                          "Subtract",
-                          style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Column(
-                      children: [
-                        ElevatedButton(
-                          onPressed: () {
-                            setState(() {
-                              x = 0;
-                            });
-                          },
-                          child: const Icon(Icons.clear),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.red,
-                            foregroundColor: Colors.white,
-                          ),
-                        ),
 
-                        SizedBox(height: 6),
-                        Text(
-                          "Clear All",
-                          style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+              const SizedBox(height: 24),
+
+              // Buttons
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _buildActionButton(
+                    icon: Icons.add,
+                    label: "Add",
+                    color: Colors.green.shade600,
+                    onPressed: () {
+                      setState(() {
+                        x++;
+                      });
+                    },
+                  ),
+                  _buildActionButton(
+                    icon: Icons.remove,
+                    label: "Subtract",
+                    color: Colors.amber.shade600,
+                    onPressed: () {
+                      setState(() {
+                        x--;
+                      });
+                    },
+                  ),
+                  _buildActionButton(
+                    icon: Icons.clear,
+                    label: "Clear",
+                    color: Colors.red.shade600,
+                    onPressed: () {
+                      setState(() {
+                        x = 0;
+                      });
+                    },
+                  ),
+                ],
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildActionButton({
+    required IconData icon,
+    required String label,
+    required Color color,
+    required VoidCallback onPressed,
+  }) {
+    return Column(
+      children: [
+        ElevatedButton(
+          onPressed: onPressed,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: color,
+            foregroundColor: Colors.white,
+            shape: const CircleBorder(),
+            padding: const EdgeInsets.all(14),
+            elevation: 4,
+          ),
+          child: Icon(icon, size: 24),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: Colors.grey.shade800,
+          ),
+        ),
+      ],
     );
   }
 }
